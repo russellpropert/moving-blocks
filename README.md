@@ -1,28 +1,27 @@
 # Moving Blocks
 
+**Live Demo:** [https://moving-blocks.vercel.app/](https://moving-blocks.vercel.app/)
+
 ## Description
-This is an animation project using css keyframes to move four blocks to each corner of a container. The animations ease-in-out until they reach the end of a line of travel, at which they immediately disappear, then reappear within the same time interval as their travel time.
+Four colored blocks travel the screen in a rectangular pattern, easing in and out at each corner. The blocks share one `@keyframes` rule, each having its own `animation-delay` value, so they start in their respective corners of the pattern.
 
-## How To Run
-Fork the repository, clone it to your machine, and drag the index.html file into your browser window. You can also see the project [here](https://moving-blocks.vercel.app/), published through Vercel.
+![Screenshot of the moving-blocks page.](https://d239iudnqz2nm2.cloudfront.net/github/moving-blocks/readme/moving-blocks-screenshot.png)
 
-## MIT License
-Copyright (c) 2024 Russell Propert
+## Built With
+- HTML
+- CSS
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+## Technical Highlight
+**Reuse of the @keyframes rule** – Since each block travels the same path, one animation is shared. Each block is given its own `animation-delay`. Blocks 2 to 4 get `--offset` values 1 to 3 and block 1 gets a default of 0. The offsets are used to multiply the value of the `--duration` variable. The result is then divided by -4.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+```css
+animation-delay: calc(var(--duration) * var(--offset, 0) / -4);
+```
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Multiplying duration by the offset and dividing by -4 gives each of the blocks a negative quarter-cycle difference in their start times. The negative value ensures the blocks will start moving as soon as the page loads instead of being stacked on top of each other, waiting for the positive delay time.
+
+## How to Run
+Open the `index.html` file in a web browser. No server required.
+
+## License
+MIT. See [LICENSE](LICENSE).
