@@ -22,12 +22,15 @@ body {
 }
 
 .shape {
+  --duration: 8s;
   position: absolute;
   width: 10rem;
   height: 10rem;
-  animation-duration: 8s;
+  animation-name: box-travel;
+  animation-duration: var(--duration);
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
+  animation-delay: calc(var(--duration) * var(--offset, 0) / -4);
 }
 
 .red {
@@ -46,183 +49,32 @@ body {
   background-color: purple;
 }
 
-
-#shape1 {
-  animation-name: block-travel1;
-}
-
-@keyframes block-travel1 {
-  0% {
-    top: 10%;
-    left: 10%;
-  }
-  12.5% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  25% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  37.5% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  50% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  62.5% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  75% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  87.5% {
-    top: 10%;
-    left: 10%;
-  }
-  100% {
-    top: 10%;
-    left: 10%;
-  }
-}
-
-
-
 #shape2 {
-  animation-name: block-travel2;
-
+  --offset: 1;
 }
-
-@keyframes block-travel2 {
-  0% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  12.5% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  25% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  37.5% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  50% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  62.5% {
-    top: 10%;
-    left: 10%;
-  }
-  75% {
-    top: 10%;
-    left: 10%;
-  }
-  87.5% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  100% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-}
-
-
 
 #shape3 {
-  animation-name: block-travel3;
-
+  --offset: 2;
 }
-
-@keyframes block-travel3 {
-  0% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  12.5% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  25% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  37.5% {
-    top: 10%;
-    left: 10%;
-  }
-  50% {
-    top: 10%;
-    left: 10%;
-  }
-  62.5% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  75% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  87.5% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  100% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-}
-
-
 
 #shape4 {
-  animation-name: block-travel4;
-
+  --offset: 3;
 }
 
-@keyframes block-travel4 {
-  0% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  12.5% {
+@keyframes box-travel {
+  0%, 87.5%, 100% {
     top: 10%;
     left: 10%;
   }
-  25% {
-    top: 10%;
-    left: 10%;
-  }
-  37.5% {
+  12.5%, 25% {
     top: 10%;
     left: calc(90% - 10rem);
   }
-  50% {
-    top: 10%;
-    left: calc(90% - 10rem);
-  }
-  62.5% {
+  37.5%, 50% {
     top: calc(90% - 10rem);
     left: calc(90% - 10rem);
   }
-  75% {
-    top: calc(90% - 10rem);
-    left: calc(90% - 10rem);
-  }
-  87.5% {
-    top: calc(90% - 10rem);
-    left: 10%;
-  }
-  100% {
+  62.5%, 75% {
     top: calc(90% - 10rem);
     left: 10%;
   }
