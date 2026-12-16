@@ -22,6 +22,3 @@ Multiplying duration by the offset and dividing by -4 gives each of the blocks a
 
 ## How to Run
 Open the `index.html` file in a web browser. No server required.
-
-## License
-MIT. See [LICENSE](LICENSE).
