@@ -62,19 +62,19 @@ body {
 }
 
 @keyframes box-travel {
-  0%, 87.5%, 100% {
+  0%, 100% {
     top: 10%;
     left: 10%;
   }
-  12.5%, 25% {
+  25% {
     top: 10%;
     left: calc(90% - 10rem);
   }
-  37.5%, 50% {
+  50% {
     top: calc(90% - 10rem);
     left: calc(90% - 10rem);
   }
-  62.5%, 75% {
+  75% {
     top: calc(90% - 10rem);
     left: 10%;
   }
